@@ -38,6 +38,15 @@ h1.eqb-h2{margin:var(--space-4) 0;text-wrap:balance}
 .more>summary::before{content:"+ ";font-weight:var(--weight-heavy)}
 .more[open]>summary::before{content:"\2212  "}
 .more>summary:focus-visible{outline:2px solid var(--focus-ring)}
+.glance{margin-top:var(--space-8);padding:var(--space-8);background:var(--surface-card)}
+.glance h2{margin:0 0 var(--space-5)}
+.glance ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4) var(--space-8);counter-reset:g}
+.glance li{counter-increment:g;display:grid;grid-template-columns:28px minmax(0,1fr);gap:var(--space-3);align-items:start;font-size:var(--fs-paragraph-sm);line-height:var(--lh-body)}
+.glance li::before{content:counter(g);display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:var(--notch-up);background:var(--teal-700);color:var(--white);font-weight:var(--weight-medium);font-size:14px}
+.glance li b{font-weight:var(--weight-medium);color:var(--text-strong)}
+.glance .lbl{display:block;font-weight:var(--weight-medium);font-size:var(--fs-badge-sm);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--text-link);margin-bottom:2px}
+@media (max-width:900px){.glance ol{grid-template-columns:1fr}}
+@media (max-width:760px){.glance{padding:var(--space-5)}}
 .movers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8)}
 .movers ol{margin:var(--space-3) 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--space-2)}
 .movers li{display:grid;grid-template-columns:4.5em minmax(0,1fr) 5em 6em;gap:var(--space-3);font-variant-numeric:tabular-nums;padding:var(--space-2) 0;border-bottom:1px solid var(--border-subtle)}
@@ -148,6 +157,7 @@ footer .eqb-caption{margin:0}
   </header>
 
   <div class="alert" id="alert" role="status"></div>
+  <section class="glance" aria-labelledby="glanceH"><h2 class="eqb-h5" id="glanceH">Today at a glance</h2><ol id="glance"></ol></section>
   <div class="stats" id="kpis" aria-live="polite"></div>
 
   <section class="card">
@@ -195,7 +205,7 @@ footer .eqb-caption{margin:0}
     <div class="movers"><div><div class="ctl-label">Largest losses</div><ol id="moversDown"></ol></div><div><div class="ctl-label">Largest gains</div><ol id="moversUp"></ol></div></div>
   </section>
 
-  <details class="more" id="more">
+  <details class="more" id="more" open>
     <summary>More detail: national estimate, comparisons across funds, buying and selling, and all 52 companies</summary>
     <div class="stats" id="kpis2"></div>
 
@@ -411,7 +421,7 @@ function render(){
   $("#ddSub").textContent="Combined value compared with its "+money(pk.v)+" peak on "+fmtDate(pk.t)+".";
   lineChart($("#ddChart"),(ddv.length>1?ddv:vis).map(p=>Object.assign({y:p.dd},p)),{label:"Percent below peak",yfmt:v=>Math.round(v*100)+"%",yw:46,zeroTop:true,
     tip:p=>'<div class="d">'+ptLabel(p)+'</div>'+tipRow("Below peak",pct(p.dd))+tipRow("Combined value",money(p.v))});
-  renderFunds(tot);renderFund();renderMovers();if($("#more").open){renderSpread(tot);renderQ2();renderCos();}
+  renderGlance(tot,last,pk);renderFunds(tot);renderFund();renderMovers();if($("#more").open){renderSpread(tot);renderQ2();renderCos();}
 }
 
 function fundRow(f){const s=withPeak(series(f.i));let pk=s[0];for(const p of s) if(p.v>pk.v) pk=p;
@@ -477,6 +487,29 @@ function bandChart(el,S){
     const sc=el.clientWidth/W,tw=tip.offsetWidth,px=x(i)*sc;let left=px+14;if(left+tw>el.clientWidth) left=px-tw-14;tip.style.left=Math.max(0,left)+"px";tip.style.top="0px";}
   const pos=e=>{const b=svg.getBoundingClientRect();return (e.clientX-b.left)/b.width*W;};
   hit.addEventListener("pointermove",e=>show(pos(e)));hit.addEventListener("pointerdown",e=>show(pos(e)));hit.addEventListener("pointerleave",()=>{cross.setAttribute("visibility","hidden");tip.style.display="none";});
+}
+function renderGlance(tot,last,pk){
+  const F=D.funds,P=s=>pct(s).replace('+',''),A=F.map(f=>({f,s:f.now/f.assets})).sort((a,b)=>a.s-b.s),lo=A[0],hi=A[A.length-1];
+  const med=A.length%2?A[(A.length-1)/2].s:(A[A.length/2-1].s+A[A.length/2].s)/2,mean=A.reduce((a,r)=>a+r.s,0)/A.length,sd=Math.sqrt(A.reduce((a,r)=>a+(r.s-mean)**2,0)/A.length);
+  const cv=D.prices.map((p,j)=>F.reduce((a,f)=>a+f.sh[j],0)*(p.price||0)),srt=cv.slice().sort((a,b)=>b-a),t5=srt.slice(0,5).reduce((a,b)=>a+b,0);
+  const E=D.prices.map((p,j)=>({p,eff:F.reduce((a,f)=>a+f.sh[j],0)*((p.price||0)-(p.prior||p.price||0)),c:p.prior?p.price/p.prior-1:0})),dn=E.slice().sort((a,b)=>a.eff-b.eff)[0],up=E.slice().sort((a,b)=>b.eff-a.eff)[0];
+  const q=F.filter(f=>f.q2!==null),q2=q.reduce((a,f)=>a+f.q2,0),qb=q.reduce((a,f)=>a+(f.q2p?f.q2/f.q2p:0),0),nb=q.filter(f=>f.q2>0).length;
+  const lt=D.hist[D.hist.length-1].t,old=F.filter(f=>(lt-f.asof)/864e5>365),cur=F.filter(f=>(lt-f.asof)/864e5<=200);
+  const S=D.spread,s0=S[0],s1=S[S.length-1],wf=F.slice().sort((a,b)=>Math.abs((b.now-b.prior)/b.assets)-Math.abs((a.now-a.prior)/a.assets))[0];
+  const d1=tot.now-tot.prior,d5=tot.now-tot.c5;
+  const L=[
+    ['Share of assets','AI stocks are <b>'+P(tot.now/tot.assets)+'</b> of the 24 funds\' total assets, from '+P(lo.s)+' at '+esc(lo.f.short)+' to '+P(hi.s)+' at '+esc(hi.f.short)+'.'],
+    ['Combined value','<b>'+money(tot.now)+'</b>, '+(d1<0?'down ':'up ')+money(Math.abs(d1))+' ('+pct(d1/tot.prior)+') since yesterday\'s close and '+(d5<0?'down ':'up ')+money(Math.abs(d5))+' ('+pct(d5/tot.c5)+') over the past week.'],
+    ['From the peak',(last.v<pk.v?'<b>'+money(pk.v-last.v)+'</b> ('+P(1-last.v/pk.v)+') below':'At')+' the 2026 peak of '+money(pk.v)+' on '+fmtDate(pk.t)+'.'],
+    ['Concentration','The top 5 stocks are <b>'+P(t5/tot.now)+'</b> of the funds\' AI holdings; NVIDIA alone is '+P(cv[0]/tot.now)+' and the Mag 7 '+P(tot.mag/tot.now)+'.'],
+    ['Biggest movers','Largest dollar loss: <b>'+esc(dn.p.tk)+'</b> '+pct(dn.c)+' ('+smoney(dn.eff)+' for the funds). Largest gain: <b>'+esc(up.p.tk)+'</b> '+pct(up.c)+' ('+smoney(up.eff)+').'],
+    ['Buying and selling','Between the Q1 and Q2 2026 filings, '+q.length+' funds net '+(q2<0?'sold':'bought')+' <b>'+money(Math.abs(q2))+'</b> ('+P(Math.abs(q2/qb))+' of Q1 positions); '+(q.length-nb)+' reduced and '+nb+' added.'],
+    ['Data age',cur.length+' funds report holdings as of June 30, 2026 or later'+(()=>{const mid=F.filter(f=>!old.includes(f)&&!cur.includes(f));return mid.length?'; '+mid.map(f=>esc(f.short)+' as of '+fmtDate(f.asof)).join(', '):'';})()+'. <b>'+old.length+'</b> are over a year old: '+old.map(f=>esc(f.short)).join(', ')+'.'],
+    ['Spread across funds','Median fund: <b>'+P(med)+'</b> of assets in AI stocks; standard deviation '+(sd*100).toFixed(1)+' points.'+(s0&&s1?' In 13F portfolios, the median AI share went from '+P(s0.med)+' ('+esc(s0.q)+') to '+P(s1.med)+' ('+esc(s1.q)+').':'')],
+    ['National estimate','About <b>'+money(tot.now*NATIONAL_ASSETS/tot.assets)+'</b> across all U.S. state and local pension funds, at the same '+P(tot.now/tot.assets)+' rate.'],
+    ['Daily change vs. assets','Today\'s change equals <b>'+pct(d1/tot.assets,2)+'</b> of the funds\' total assets. Largest single-fund move: '+esc(wf.short)+', '+pct((wf.now-wf.prior)/wf.assets,2)+'.']
+  ];
+  $("#glance").innerHTML=L.map(l=>'<li><span><span class="lbl">'+l[0]+'</span>'+l[1]+'</span></li>').join('');
 }
 function renderMovers(){
   const E=D.prices.map((p,j)=>({p,eff:D.funds.reduce((a,f)=>a+f.sh[j],0)*((p.price||0)-(p.prior||p.price||0)),c:p.prior?p.price/p.prior-1:0}));
