@@ -752,8 +752,9 @@ footer .eqb-caption{margin:0}
       <li>Disclosure dates: 18 funds as of September 30, 2026, one as of June 30, 2026, one as of March 31, 2026, and three as of June 30, 2025</li>
       <li>National estimate base: $6.48 trillion in U.S. state and local pension assets; the 23 funds hold $4.09 trillion, or 63%</li>
     </ul>
+    <p class="eqb-caption">NVDA shares held by fund, from each fund’s latest disclosure. * Annual disclosures only; the last reported share counts are held constant. For MA PRIM and Illinois TRS, shares are derived from reported dollar values divided by the June 30, 2025 NVDA close ($157.99). For Washington SIB, shares are derived from the NVIDIA dollar value in its quarterly report’s top-ten holdings table divided by the NVDA close on the as-of date.</p>
+    <div class="tablewrap">
     <table class="eqb-table eqb-table--compact">
-      <caption>NVDA shares held by fund, from each fund’s latest disclosure. * Annual disclosures only; the last reported share counts are held constant. For MA PRIM and Illinois TRS, shares are derived from reported dollar values divided by the June 30, 2025 NVDA close ($157.99). For Washington SIB, shares are derived from the NVIDIA dollar value in its quarterly report’s top-ten holdings table divided by the NVDA close on the as-of date.</caption>
       <thead><tr><th scope="col">Fund</th><th scope="col">NVDA shares</th><th scope="col">As of</th><th scope="col">Source</th></tr></thead>
       <tbody>
         <tr><th scope="row">CalPERS</th><td>55,777,974</td><td>September 30, 2026</td><td>13F</td></tr>
@@ -784,6 +785,7 @@ footer .eqb-caption{margin:0}
         <tr><th scope="row">Total (23 funds)</th><td>325,453,259</td><td></td><td></td></tr>
       </tbody>
     </table>
+    </div>
   </article>
 
     <section class="notes" id="notesCard">
@@ -838,6 +840,9 @@ const EXCLUDE=["WSIB (13F)"],UNDISCLOSED=["UC Regents"];
 // Display names for the table (sheet short names stay as the data keys).
 const DISPLAY={"WSIB":"Washington SIB"};
 const disp=f=>DISPLAY[f.id]||f.short;
+// Full names for headings where the sheet's label carries a method note.
+const FULLNAME={"WSIB":"Washington State Investment Board"};
+const fullName=f=>FULLNAME[f.id]||f.name;
 // Fund IDs: every name a fund may appear under in the sheet (short name, full name, display name), so the
 // lookups above and FUND_ASSETS below keep working if a name is changed in the Holdings tab.
 const FUND_ALIASES={"CalPERS": ["CalPERS", "California Public Employees' Retirement System"], "CalSTRS": ["CalSTRS", "California State Teachers' Retirement System"], "NY State Common": ["NY State Common", "New York State Common Retirement Fund"], "Texas TRS": ["Texas TRS", "Teacher Retirement System of Texas"], "Florida SBA": ["Florida SBA", "Florida State Board of Administration"], "NYSTRS": ["NYSTRS", "New York State Teachers' Retirement System"], "Wisconsin SWIB": ["Wisconsin SWIB", "State of Wisconsin Investment Board"], "NJ Common Fund D": ["NJ Common Fund D", "New Jersey Division of Investment - Common Pension Fund D"], "Virginia RS": ["Virginia RS", "Virginia Retirement System"], "UC Regents": ["UC Regents", "Regents of the University of California - Retirement", "University of California", "UC Retirement", "UCRP"], "Ohio PERS": ["Ohio PERS", "Ohio Public Employees Retirement System (OPERS)"], "Minnesota SBI": ["Minnesota SBI", "Minnesota State Board of Investment"], "Ohio STRS": ["Ohio STRS", "State Teachers Retirement System of Ohio"], "Michigan SRS": ["Michigan SRS", "State of Michigan Retirement Systems"], "Oregon PERF": ["Oregon PERF", "Oregon Public Employees Retirement Fund"], "LACERA": ["LACERA", "Los Angeles County Employees Retirement Association"], "Pennsylvania PSERS": ["Pennsylvania PSERS", "Pennsylvania Public School Employees' Retirement System"], "Maryland SRPS": ["Maryland SRPS", "Maryland State Retirement and Pension System"], "Colorado PERA": ["Colorado PERA", "Colorado Public Employees' Retirement Association"], "WSIB (13F)": ["WSIB (13F)", "Washington State Investment Board (13F)", "Washington SIB (13F)", "WSIB 13F"], "NYC Combined*": ["NYC Combined*", "New York City Public Pension Funds (5 funds combined) *"], "Georgia TRS*": ["Georgia TRS*", "Teachers Retirement System of Georgia *"], "MA PRIM*": ["MA PRIM*", "Massachusetts PRIM Board *"], "Illinois TRS*": ["Illinois TRS*", "Teachers' Retirement System of the State of Illinois *"], "WSIB": ["WSIB", "WSIB (Top-10 Look-Through)", "Washington State Investment Board (Quarterly Report top-10 look-through)", "WSIB (Holdings Rpt)*", "Washington State Investment Board (Holdings Report) *", "Washington SIB*", "Washington SIB", "Washington State Investment Board", "WSIB (Holdings Report)"]};
@@ -1149,7 +1154,7 @@ function renderTable(tot){
     if(!on) tr.classList.add("off"); if(isPicked()&&state.sel===r.f.short) tr.classList.add("sel");
     const disabled=r.f.dated&&!state.dated;
     tr.innerHTML='<td class="cb"><input type="checkbox" aria-label="Select '+esc(disp(r.f))+' for the selected fund totals"'+(state.include[r.f.short]?' checked':'')+(disabled?' disabled':'')+'></td>'+
-      '<td class="fund" title="'+esc(r.f.name)+'">'+esc(disp(r.f))+'<span class="src">'+esc(r.f.source)+'</span></td>'+
+      '<td class="fund" title="'+esc(fullName(r.f))+'">'+esc(disp(r.f))+'<span class="src">'+esc(r.f.source)+'</span></td>'+
       '<td class="is-num">'+intf(r.shares)+'</td><td class="is-num">'+fmtDate(r.asof)+'</td><td class="is-num">'+money(r.peak)+'</td><td class="is-num">'+money(r.latest)+'</td>'+
       '<td class="is-num">'+(r.d1===null?'n/a':signedMoney(r.d1))+'</td><td class="is-num">'+(r.vsPk===null?'n/a':pct(r.vsPk))+'</td>';
     tr.querySelector("input").addEventListener("click",e=>{e.stopPropagation();state.include[r.f.short]=e.target.checked;if(e.target.checked) state.sel=r.f.short;render();});
@@ -1171,7 +1176,7 @@ function renderTable(tot){
 function renderFund(){
   const f=D.funds.find(x=>x.short===state.sel)||D.funds[0];if(!f) return;state.sel=f.short;
   const s=withPeak(fundSeries(f));
-  $("#fundTitle").textContent=f.name;
+  $("#fundTitle").textContent=fullName(f);
   // Until a row is chosen, the default fund is shown washed out as a preview.
   $("#fundChart").classList.toggle("preview",!isPicked());
   $("#fundSub").textContent=(isPicked()?"":"Example shown. Select a fund in the table above to chart its holdings. ")+f.source+" · Disclosures used: "+f.slots.map(x=>fmtDate(x.t)+": "+intf(x.shares)+" shares").join(" · ")+(f.latest.shares===0?" · No NVDA position reported":"")+" · Dashed lines mark important milestones; hover over a line to see its label.";
