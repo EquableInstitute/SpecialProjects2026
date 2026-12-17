@@ -683,7 +683,7 @@ footer .eqb-caption{margin:0}
       <button type="button" class="tag eqb-tag--interactive" data-basis="disclosed" aria-pressed="true" title="Each day uses the shares from the most recent disclosure on or before that day">Shares as disclosed</button>
       <button type="button" class="tag eqb-tag--interactive" data-basis="national" aria-pressed="false" hidden title="Scales the sample's NVDA holdings, as a share of the sample funds' total assets, to all U.S. state and local pension assets">National estimate</button>
     </div>
-    <label class="chk"><input type="checkbox" id="datedChk" checked> Include funds with June 30, 2025 holdings (*)</label>
+    <label class="chk"><input type="checkbox" id="datedChk" checked> Include funds with annual disclosures only (*)</label>
   </div>
 
   <div class="stats" id="kpis" aria-live="polite"></div>
@@ -747,40 +747,40 @@ footer .eqb-caption{margin:0}
       <li>Record close: $239.24 per share on October 6, 2026, when NVIDIA was worth about $5.8 trillion</li>
       <li>November 6, 2026 close (last close before the board’s announcement): $186.64, down 22.0% from the record; market value $4.5 trillion</li>
       <li>Funds included: 23 of the 25 largest U.S. public pension funds</li>
-      <li>Combined NVIDIA shares held, using each fund’s latest disclosure: 310,987,406 (311.0 million)</li>
-      <li>Disclosure dates: 16 funds as of June 30, 2026, one as of March 31, 2026, one as of December 31, 2025, and five as of June 30, 2025</li>
+      <li>Combined NVIDIA shares held, using each fund’s latest disclosure: 325,453,259 (325.5 million)</li>
+      <li>Disclosure dates: 18 funds as of September 30, 2026, one as of June 30, 2026, one as of March 31, 2026, and three as of June 30, 2025</li>
       <li>National estimate base: $6.48 trillion in U.S. state and local pension assets; the 23 funds hold $4.09 trillion, or 63%</li>
     </ul>
     <table class="eqb-table eqb-table--compact">
-      <caption>NVDA shares held by fund, from each fund’s latest disclosure. * Last reported holdings as of June 30, 2025; share counts are held constant. For MA PRIM, Illinois TRS and the WSIB Holdings Report, shares are derived from reported dollar values divided by the June 30, 2025 NVDA close ($157.99).</caption>
+      <caption>NVDA shares held by fund, from each fund’s latest disclosure. * Annual disclosures only; the last reported share counts are held constant. For MA PRIM and Illinois TRS, shares are derived from reported dollar values divided by the June 30, 2025 NVDA close ($157.99). For Washington SIB, shares are derived from the NVIDIA dollar value in its quarterly report’s top-ten holdings table divided by the NVDA close on the as-of date.</caption>
       <thead><tr><th scope="col">Fund</th><th scope="col">NVDA shares</th><th scope="col">As of</th><th scope="col">Source</th></tr></thead>
       <tbody>
-        <tr><th scope="row">CalPERS</th><td>46,071,341</td><td>June 30, 2026</td><td>13F</td></tr>
-        <tr><th scope="row">CalSTRS</th><td>35,021,490</td><td>June 30, 2026</td><td>13F</td></tr>
+        <tr><th scope="row">CalPERS</th><td>55,777,974</td><td>September 30, 2026</td><td>13F</td></tr>
+        <tr><th scope="row">CalSTRS</th><td>34,489,695</td><td>September 30, 2026</td><td>13F</td></tr>
         <tr><th scope="row">NYC Combined*</th><td>27,525,361</td><td>June 30, 2025</td><td>Holdings Listing</td></tr>
-        <tr><th scope="row">NY State Common</th><td>24,862,109</td><td>June 30, 2026</td><td>13F</td></tr>
-        <tr><th scope="row">Georgia TRS*</th><td>21,478,756</td><td>June 30, 2025</td><td>ACFR</td></tr>
-        <tr><th scope="row">Florida SBA</th><td>19,899,706</td><td>June 30, 2026</td><td>13F</td></tr>
-        <tr><th scope="row">NYSTRS</th><td>18,805,798</td><td>June 30, 2026</td><td>13F</td></tr>
-        <tr><th scope="row">Minnesota SBI</th><td>15,006,453</td><td>June 30, 2026</td><td>Holdings Listing</td></tr>
-        <tr><th scope="row">Wisconsin SWIB</th><td>12,328,989</td><td>June 30, 2026</td><td>13F</td></tr>
+        <tr><th scope="row">NY State Common</th><td>24,909,524</td><td>September 30, 2026</td><td>13F</td></tr>
+        <tr><th scope="row">Florida SBA</th><td>21,391,428</td><td>September 30, 2026</td><td>13F</td></tr>
+        <tr><th scope="row">Georgia TRS*</th><td>19,315,175</td><td>June 30, 2026</td><td>ACFR</td></tr>
+        <tr><th scope="row">NYSTRS</th><td>18,001,165</td><td>September 30, 2026</td><td>13F</td></tr>
+        <tr><th scope="row">Minnesota SBI</th><td>14,932,738</td><td>September 30, 2026</td><td>Holdings Listing</td></tr>
+        <tr><th scope="row">Wisconsin SWIB</th><td>12,258,197</td><td>September 30, 2026</td><td>13F</td></tr>
         <tr><th scope="row">MA PRIM*</th><td>11,267,200</td><td>June 30, 2025</td><td>ACFR</td></tr>
-        <tr><th scope="row">Colorado PERA</th><td>10,695,086</td><td>June 30, 2026</td><td>13F</td></tr>
-        <tr><th scope="row">Ohio PERS</th><td>9,182,363</td><td>June 30, 2026</td><td>13F</td></tr>
-        <tr><th scope="row">Texas TRS</th><td>8,199,890</td><td>June 30, 2026</td><td>13F</td></tr>
-        <tr><th scope="row">Ohio STRS</th><td>8,150,523</td><td>June 30, 2026</td><td>13F</td></tr>
-        <tr><th scope="row">NJ Common Fund D</th><td>7,464,340</td><td>June 30, 2026</td><td>13F</td></tr>
-        <tr><th scope="row">Michigan SRS</th><td>7,144,304</td><td>June 30, 2026</td><td>13F</td></tr>
+        <tr><th scope="row">Colorado PERA</th><td>10,271,720</td><td>September 30, 2026</td><td>13F</td></tr>
+        <tr><th scope="row">Washington SIB</th><td>9,705,089</td><td>September 30, 2026</td><td>Quarterly Report</td></tr>
+        <tr><th scope="row">Ohio PERS</th><td>8,968,090</td><td>September 30, 2026</td><td>13F</td></tr>
+        <tr><th scope="row">Texas TRS</th><td>8,220,135</td><td>September 30, 2026</td><td>13F</td></tr>
+        <tr><th scope="row">Ohio STRS</th><td>7,761,840</td><td>September 30, 2026</td><td>13F</td></tr>
+        <tr><th scope="row">NJ Common Fund D</th><td>7,424,759</td><td>September 30, 2026</td><td>13F</td></tr>
+        <tr><th scope="row">Michigan SRS</th><td>6,982,804</td><td>September 30, 2026</td><td>13F</td></tr>
         <tr><th scope="row">Illinois TRS*</th><td>6,020,088</td><td>June 30, 2025</td><td>ACFR</td></tr>
-        <tr><th scope="row">LACERA</th><td>5,953,029</td><td>December 31, 2025</td><td>Holdings Listing</td></tr>
-        <tr><th scope="row">Pennsylvania PSERS</th><td>5,349,657</td><td>June 30, 2026</td><td>13F</td></tr>
-        <tr><th scope="row">Virginia RS</th><td>4,786,326</td><td>March 31, 2026</td><td>13F</td></tr>
-        <tr><th scope="row">Oregon PERF</th><td>2,978,077</td><td>June 30, 2026</td><td>13F</td></tr>
-        <tr><th scope="row">Washington SIB*</th><td>1,542,662</td><td>June 30, 2025</td><td>Holdings Report</td></tr>
-        <tr><th scope="row">Maryland SRPS</th><td>1,253,858</td><td>June 30, 2026</td><td>13F</td></tr>
+        <tr><th scope="row">LACERA</th><td>5,833,461</td><td>March 31, 2026</td><td>Holdings Listing</td></tr>
+        <tr><th scope="row">Pennsylvania PSERS</th><td>5,346,605</td><td>September 30, 2026</td><td>13F</td></tr>
+        <tr><th scope="row">Virginia RS</th><td>4,603,998</td><td>September 30, 2026</td><td>13F</td></tr>
+        <tr><th scope="row">Oregon PERF</th><td>2,975,406</td><td>September 30, 2026</td><td>13F</td></tr>
+        <tr><th scope="row">Maryland SRPS</th><td>1,470,807</td><td>September 30, 2026</td><td>13F</td></tr>
         <tr><th scope="row">UC Regents</th><td>Undisclosed</td><td>–</td><td>Not disclosed</td></tr>
         <tr><th scope="row">North Carolina</th><td>Undisclosed</td><td>–</td><td>Not disclosed</td></tr>
-        <tr><th scope="row">Total (23 funds)</th><td>310,987,406</td><td></td><td></td></tr>
+        <tr><th scope="row">Total (23 funds)</th><td>325,453,259</td><td></td><td></td></tr>
       </tbody>
     </table>
   </article>
@@ -789,14 +789,14 @@ footer .eqb-caption{margin:0}
     <div class="eyebrow">About these figures</div>
     <ul>
       <li><b>Prices.</b> NVDA closing prices, not adjusted for dividends, starting January 2, 2026. Closes come from Google Finance and StockAnalysis.com, cross-checked against a second source. On trading days, the current day's row holds the Google Finance price recorded at about 10 a.m. and 1 p.m. ET (which may be delayed up to 20 minutes) and is replaced by the closing price after 4 p.m.</li>
-      <li><b>Holdings.</b> Shares come from each fund's own disclosures: SEC Form 13F filings for most funds, and published holdings listings, holdings reports, or annual comprehensive financial reports (ACFRs) for the rest. Each disclosure's share count applies from its as-of date until the next disclosure.</li>
+      <li><b>Holdings.</b> Shares come from each fund's own disclosures: SEC Form 13F filings for most funds, and published holdings listings, holdings reports, or annual comprehensive financial reports (ACFRs) for the rest. Each disclosure's share count applies from its as-of date until the next disclosure. Holdings were updated in December 2026 with September 30, 2026 filings.</li>
       <li><b>National estimate.</b> Takes the sample funds' combined NVDA value as a share of their combined total assets and applies that share to the $6.48 trillion held by all U.S. state and local pension funds (Equable State of Pensions, October 2026, 2026 estimate). Fund assets are Equable's estimated assets as of June 30, 2026 from the Pension AI Exposure workbook (October 23, 2026); the 23 funds in the totals hold $4.09 trillion, or 63% of the national total. All four figures are scaled by the same factor. This assumes funds outside the sample hold NVDA in the same proportion to their assets as the sample funds.</li>
       <li><b>Change since November 6, 2026.</b> November 6, 2026 is the last close before NVIDIA's board of directors announced, on November 8, 2026, an investigation involving CEO Jensen Huang.</li>
       <li id="note-huang"><b><sup>1</sup> CEO investigation and reinstatement.</b> Board announcement: <a target="_blank" rel="noopener" href="https://investor.nvidia.com/news/press-release-details/2026/Statement-from-NVIDIA-Board-of-Directors/default.aspx">Statement from NVIDIA Board of Directors, November 8, 2026</a>. Reporting on Huang's disclosure and the intelligence allegations: <a target="_blank" rel="noopener" href="https://www.washingtonpost.com/business/2026/11/08/nvidia-jensen-huang-investigation-chinese-spy/7965324e-dbbd-11f1-912c-4fbb80d73f7f_story.html">The Washington Post, November 8, 2026</a>; <a target="_blank" rel="noopener" href="https://www.nbcnews.com/tech/tech-news/nvidia-ceo-jensen-huang-investigation-rcna608148">NBC News, November 8, 2026</a>. Resignation: <a target="_blank" rel="noopener" href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvda-20261111.htm">NVIDIA Form 8-K, November 11, 2026</a>. Reinstatement: <a target="_blank" rel="noopener" href="https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director">NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director, November 23, 2026</a>; <a target="_blank" rel="noopener" href="https://www.cbsnews.com/news/nvidia-reinstates-jensen-huang-ceo/">CBS News, November 23, 2026</a>.</li>
       <li id="note-asof"><b><sup>2</sup> Disclosure dates.</b> Latest disclosures used for the funds currently included: <span id="asofTxt"></span></li>
       <li><b>Holdings are a floor.</b> 13F filings cover directly held and internally managed positions. Shares held through commingled funds or some external managers may not appear. Trades inside a quarter are not visible.</li>
-      <li><b>* Dated holdings.</b> New York City (five funds combined), Georgia TRS, Massachusetts PRIM, Illinois TRS, and the WSIB Holdings Report last reported holdings as of June 30, 2025. Their share counts are held constant through the whole period. For MA PRIM, Illinois TRS and the WSIB Holdings Report, shares are derived from reported dollar values divided by the June 30, 2025 NVDA close ($157.99).</li>
-      <li><b>Coverage.</b> The list covers the 25 largest U.S. public pension funds. North Carolina and UC Regents are shown as undisclosed and are not included in the totals. WSIB is represented by its holdings report; its 13F, which lists no NVDA position, is not shown.</li>
+      <li><b>* Annual disclosures.</b> New York City (five funds combined), Massachusetts PRIM and Illinois TRS last reported holdings as of June 30, 2025, and Georgia TRS as of June 30, 2026. Their last reported share counts are held constant afterward. For MA PRIM and Illinois TRS, shares are derived from reported dollar values divided by the June 30, 2025 NVDA close ($157.99).</li>
+      <li><b>Coverage.</b> The list covers the 25 largest U.S. public pension funds. North Carolina and UC Regents are shown as undisclosed and are not included in the totals. Washington SIB is represented by the top-ten holdings table in its quarterly reports (NVIDIA dollar value divided by the NVDA close on each as-of date), which counts only its ten largest holdings and is a lower bound; its 13F, which lists no NVDA position, is not shown.</li>
     </ul>
   </section>
 
@@ -831,15 +831,15 @@ function dt(v){
   if((m=s.match(/^(\d{4})-(\d{2})-(\d{2})/))) return Date.UTC(+m[1],+m[2]-1,+m[3]);
   return null;
 }
-// Display rules: WSIB's 13F (no NVDA position) is not shown because WSIB is covered by its holdings report;
+// Display rules: WSIB's 13F (no NVDA position) is not shown because WSIB is covered by its quarterly top-ten look-through row;
 // UC Regents and North Carolina are listed as undisclosed and left out of totals.
 const EXCLUDE=["WSIB (13F)"],UNDISCLOSED=["UC Regents"];
 // Display names for the table (sheet short names stay as the data keys).
-const DISPLAY={"WSIB (Holdings Rpt)*":"Washington SIB*"};
+const DISPLAY={"WSIB":"Washington SIB"};
 const disp=f=>DISPLAY[f.id]||f.short;
 // Fund IDs: every name a fund may appear under in the sheet (short name, full name, display name), so the
 // lookups above and FUND_ASSETS below keep working if a name is changed in the Holdings tab.
-const FUND_ALIASES={"CalPERS": ["CalPERS", "California Public Employees' Retirement System"], "CalSTRS": ["CalSTRS", "California State Teachers' Retirement System"], "NY State Common": ["NY State Common", "New York State Common Retirement Fund"], "Texas TRS": ["Texas TRS", "Teacher Retirement System of Texas"], "Florida SBA": ["Florida SBA", "Florida State Board of Administration"], "NYSTRS": ["NYSTRS", "New York State Teachers' Retirement System"], "Wisconsin SWIB": ["Wisconsin SWIB", "State of Wisconsin Investment Board"], "NJ Common Fund D": ["NJ Common Fund D", "New Jersey Division of Investment - Common Pension Fund D"], "Virginia RS": ["Virginia RS", "Virginia Retirement System"], "UC Regents": ["UC Regents", "Regents of the University of California - Retirement", "University of California", "UC Retirement", "UCRP"], "Ohio PERS": ["Ohio PERS", "Ohio Public Employees Retirement System (OPERS)"], "Minnesota SBI": ["Minnesota SBI", "Minnesota State Board of Investment"], "Ohio STRS": ["Ohio STRS", "State Teachers Retirement System of Ohio"], "Michigan SRS": ["Michigan SRS", "State of Michigan Retirement Systems"], "Oregon PERF": ["Oregon PERF", "Oregon Public Employees Retirement Fund"], "LACERA": ["LACERA", "Los Angeles County Employees Retirement Association"], "Pennsylvania PSERS": ["Pennsylvania PSERS", "Pennsylvania Public School Employees' Retirement System"], "Maryland SRPS": ["Maryland SRPS", "Maryland State Retirement and Pension System"], "Colorado PERA": ["Colorado PERA", "Colorado Public Employees' Retirement Association"], "WSIB (13F)": ["WSIB (13F)", "Washington State Investment Board (13F)", "Washington SIB (13F)", "WSIB 13F"], "NYC Combined*": ["NYC Combined*", "New York City Public Pension Funds (5 funds combined) *"], "Georgia TRS*": ["Georgia TRS*", "Teachers Retirement System of Georgia *"], "MA PRIM*": ["MA PRIM*", "Massachusetts PRIM Board *"], "Illinois TRS*": ["Illinois TRS*", "Teachers' Retirement System of the State of Illinois *"], "WSIB (Holdings Rpt)*": ["WSIB (Holdings Rpt)*", "Washington State Investment Board (Holdings Report) *", "Washington SIB*", "Washington SIB", "Washington State Investment Board", "WSIB", "WSIB (Holdings Report)"]};
+const FUND_ALIASES={"CalPERS": ["CalPERS", "California Public Employees' Retirement System"], "CalSTRS": ["CalSTRS", "California State Teachers' Retirement System"], "NY State Common": ["NY State Common", "New York State Common Retirement Fund"], "Texas TRS": ["Texas TRS", "Teacher Retirement System of Texas"], "Florida SBA": ["Florida SBA", "Florida State Board of Administration"], "NYSTRS": ["NYSTRS", "New York State Teachers' Retirement System"], "Wisconsin SWIB": ["Wisconsin SWIB", "State of Wisconsin Investment Board"], "NJ Common Fund D": ["NJ Common Fund D", "New Jersey Division of Investment - Common Pension Fund D"], "Virginia RS": ["Virginia RS", "Virginia Retirement System"], "UC Regents": ["UC Regents", "Regents of the University of California - Retirement", "University of California", "UC Retirement", "UCRP"], "Ohio PERS": ["Ohio PERS", "Ohio Public Employees Retirement System (OPERS)"], "Minnesota SBI": ["Minnesota SBI", "Minnesota State Board of Investment"], "Ohio STRS": ["Ohio STRS", "State Teachers Retirement System of Ohio"], "Michigan SRS": ["Michigan SRS", "State of Michigan Retirement Systems"], "Oregon PERF": ["Oregon PERF", "Oregon Public Employees Retirement Fund"], "LACERA": ["LACERA", "Los Angeles County Employees Retirement Association"], "Pennsylvania PSERS": ["Pennsylvania PSERS", "Pennsylvania Public School Employees' Retirement System"], "Maryland SRPS": ["Maryland SRPS", "Maryland State Retirement and Pension System"], "Colorado PERA": ["Colorado PERA", "Colorado Public Employees' Retirement Association"], "WSIB (13F)": ["WSIB (13F)", "Washington State Investment Board (13F)", "Washington SIB (13F)", "WSIB 13F"], "NYC Combined*": ["NYC Combined*", "New York City Public Pension Funds (5 funds combined) *"], "Georgia TRS*": ["Georgia TRS*", "Teachers Retirement System of Georgia *"], "MA PRIM*": ["MA PRIM*", "Massachusetts PRIM Board *"], "Illinois TRS*": ["Illinois TRS*", "Teachers' Retirement System of the State of Illinois *"], "WSIB": ["WSIB", "WSIB (Top-10 Look-Through)", "Washington State Investment Board (Quarterly Report top-10 look-through)", "WSIB (Holdings Rpt)*", "Washington State Investment Board (Holdings Report) *", "Washington SIB*", "Washington SIB", "Washington State Investment Board", "WSIB (Holdings Report)"]};
 const normName=x=>String(x||"").toLowerCase().replace(/[^a-z0-9]/g,"");
 const ALIAS_IDX={};for(const id in FUND_ALIASES) for(const n of FUND_ALIASES[id]) ALIAS_IDX[normName(n)]=id;
 function fundId(short,name){return ALIAS_IDX[normName(short)]||ALIAS_IDX[normName(name)]||ALIAS_IDX[normName(String(short).replace(/\*/g,""))]||ALIAS_IDX[normName(String(name).replace(/\*/g,""))]||short;}
@@ -849,7 +849,7 @@ const CUTOFF_T=Date.UTC(2026,10,6); // 11/6/2026 close, last close before the 11
 // Sources: national = 2026 total assets of all state and local plans, Equable State of Pensions (October 2026), Pg 11 data;
 // funds = 'Estimated Assets as of 6/30/2026', Equable Pension AI Exposure workbook (10/23/2026), Pension Investment Funds tab.
 const NATIONAL_ASSETS=6481286715328;
-const FUND_ASSETS={"CalPERS":623732476012,"CalSTRS":420071342080,"NY State Common":297336565760,"NYC Combined*":286925175808,"Texas TRS":260642029568,"Florida SBA":237287391232,"WSIB (Holdings Rpt)*":179424632576,"NYSTRS":162849226752,"Wisconsin SWIB":149272330240,"NJ Common Fund D":125085122816,"Virginia RS":125954732352,"Georgia TRS*":154672562176,"MA PRIM*":103884149248,"Ohio PERS":118651969536,"Minnesota SBI":106563925888,"Ohio STRS":105123405824,"Michigan SRS":115656963264,"Oregon PERF":91966963712,"LACERA":93623902208,"Pennsylvania PSERS":91638759424,"Illinois TRS*":88171790336,"Maryland SRPS":72157650944,"Colorado PERA":76026253184};
+const FUND_ASSETS={"CalPERS":623732476012,"CalSTRS":420071342080,"NY State Common":297336565760,"NYC Combined*":286925175808,"Texas TRS":260642029568,"Florida SBA":237287391232,"WSIB":179424632576,"NYSTRS":162849226752,"Wisconsin SWIB":149272330240,"NJ Common Fund D":125085122816,"Virginia RS":125954732352,"Georgia TRS*":154672562176,"MA PRIM*":103884149248,"Ohio PERS":118651969536,"Minnesota SBI":106563925888,"Ohio STRS":105123405824,"Michigan SRS":115656963264,"Oregon PERF":91966963712,"LACERA":93623902208,"Pennsylvania PSERS":91638759424,"Illinois TRS*":88171790336,"Maryland SRPS":72157650944,"Colorado PERA":76026253184};
 function parse(raw){
   const days=[];
   for(const r of raw.daily||[]){const t=dt(r[0]),c=num(r[1]); if(t!==null&&c!==null) days.push({t,close:c});}
