@@ -720,6 +720,7 @@ footer .eqb-caption{margin:0}
     <div class="tablewrap">
       <table class="eqb-table eqb-table--hover eqb-table--compact" id="fundTable"><thead></thead><tbody></tbody><tfoot></tfoot></table>
     </div>
+    <p class="eqb-caption">"Change from peak value" compares the current value of each fund's NVDA holdings with the highest value they reached this year. It reflects both NVDA price moves and changes in the number of shares a fund reported holding, so it is not a measure of investment return.</p>
   </section>
 
   <section class="card" id="fundCard">
@@ -1128,7 +1129,7 @@ const COLS=[
   {k:"inc",h:'<span class="sr">Include</span>',cls:"cb"},
   {k:"name",h:"Fund"},
   {k:"shares",h:"NVDA shares",num:1},{k:"asof",h:"As of",num:1},
-  {k:"peak",h:"Peak value",num:1},{k:"latest",h:"Latest value",num:1},{k:"d1",h:"One-day change",num:1},{k:"vsPk",h:"Vs. peak",num:1}
+  {k:"peak",h:"Peak value",num:1},{k:"latest",h:"Latest value",num:1},{k:"d1",h:"One-day change",num:1},{k:"vsPk",h:"Change from<br>peak value",num:1}
 ];
 function renderTable(tot){
   const rows=D.funds.map(f=>f.undisclosed?{f,first:null,peak:null,latest:null,d1:null,vsPk:null,shares:null,asof:null}:fundRow(f)),key=state.sortKey,dir=state.sortDir;
