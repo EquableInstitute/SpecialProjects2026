@@ -1220,8 +1220,8 @@ async function getCsv(gid){
 }
 async function loadSheet(){
   const [dv,hd]=await Promise.all([getCsv(GID_DAILY),getCsv(GID_HOLD)]);
-  // Sheet rows 8-258 (Daily Values A:B), 9-34 (Holdings A:R), row 3 = live price cells
-  const daily=dv.slice(7,258).map(r=>[r[0]||"",r[1]||""]);
+  // Sheet rows 8 onward (Daily Values A:B, every dated row; 2027 dates run to row 509), 9-34 (Holdings A:R), row 3 = live price cells
+  const daily=dv.slice(7).filter(r=>/^\d{1,2}\/\d{1,2}\/\d{4}$/.test((r[0]||"").trim())).map(r=>[r[0]||"",r[1]||""]);
   const holdings=hd.slice(8,34).map(r=>r.slice(0,18));
   if(!daily.length||!/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(daily[0][0])||!holdings.length) throw new Error("unexpected sheet layout");
   const l3=dv[2]||[];
